@@ -21,8 +21,11 @@ services:
         value: production
       - key: DATA_DIR
         value: /data
+      # Em produção normal (plano pago com disco) use "false" para não criar contas demo.
+      # No plano grátis os dados são efêmeros; "true" recria o catálogo e as contas de
+      # demonstração a cada boot, além do administrador definido em ADMIN_EMAIL/ADMIN_PASSWORD.
       - key: SEED_DEMO
-        value: "false"
+        value: "true"
       - key: JWT_SECRET
         generateValue: true
       - key: ADMIN_NAME

@@ -150,11 +150,16 @@ export function seed() {
       createdDemo = true;
     }
 
-    // Sem dados de demonstração (produção), garante um administrador da plataforma.
-    if (!withDemo) {
-      const admin = db.prepare("SELECT id FROM users WHERE role = 'admin' AND store_id IS NULL").get();
+    // Garante um administrador da plataforma:
+    // - produção normal (sem demo): cria o primeiro admin se ainda não houver nenhum;
+    // - demonstração em produção (plano grátis): além das contas demo, cria o admin definido em ADMIN_EMAIL.
+    const customAdminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+    const needsCustomAdmin = isProduction && withDemo && customAdminEmail
+      && !db.prepare('SELECT id FROM users WHERE email = ?').get(customAdminEmail);
+    if (!withDemo || needsCustomAdmin) {
+      const admin = needsCustomAdmin ? null : db.prepare("SELECT id FROM users WHERE role = 'admin' AND store_id IS NULL").get();
       if (!admin) {
-        const email = (process.env.ADMIN_EMAIL || 'admin@vitrine.com').trim().toLowerCase();
+        const email = customAdminEmail || 'admin@vitrine.com';
         const generated = !process.env.ADMIN_PASSWORD;
         const password = process.env.ADMIN_PASSWORD || crypto.randomBytes(9).toString('base64url');
         insertUser.run({

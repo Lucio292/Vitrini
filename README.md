@@ -146,9 +146,9 @@ Depois ajuste `PUBLIC_URL=https://vitrine.seudominio.com` e `MP_NOTIFICATION_URL
 3. Preencha as duas variáveis solicitadas: `ADMIN_EMAIL` e `ADMIN_PASSWORD` (credenciais do administrador da plataforma). `JWT_SECRET` é gerado automaticamente, a URL pública é detectada pelo Render (`RENDER_EXTERNAL_URL`) e o Mercado Pago pode ser configurado depois em Environment (sem chaves, o app roda em simulação).
 4. Aguarde o deploy e acesse `/api/health` para confirmar `{"ok":true,...}`.
 
-> **Plano grátis (demonstração):** o serviço dorme após ~15 minutos sem acesso (a primeira visita seguinte demora ~1 min para acordar) e, sem disco persistente, o banco SQLite e as fotos enviadas voltam ao estado inicial quando o serviço dorme ou é reimplantado. O catálogo do seed, os pontos de entrega, as formas de pagamento e o administrador são recriados automaticamente no boot.
+> **Plano grátis (demonstração):** o serviço dorme após ~15 minutos sem acesso (a primeira visita seguinte demora ~1 min para acordar) e, sem disco persistente, o banco SQLite e as fotos enviadas voltam ao estado inicial quando o serviço dorme ou é reimplantado. Para a demonstração continuar atraente, o blueprint liga `SEED_DEMO=true`: a cada boot o catálogo de lojas/produtos do seed e as contas demo (`cliente@vitrine.com` / `cliente123`, `burger@vitrine.com` / `loja123`, `admin@vitrine.com` / `admin123`) são recriados, além do administrador definido em `ADMIN_EMAIL`/`ADMIN_PASSWORD`. Tudo que for cadastrado por clientes e lojistas some quando o serviço reinicia.
 >
-> **Para produção com dados permanentes no Render:** troque `plan: free` por `plan: starter` no `render.yaml` e descomente o bloco `disk` (`vitrine-data`, `/data`, 1 GB). O disco persistente exige plano pago.
+> **Para produção com dados permanentes no Render:** troque `plan: free` por `plan: starter`, descomente o bloco `disk` (`vitrine-data`, `/data`, 1 GB) e troque `SEED_DEMO` para `"false"`. O disco persistente exige plano pago.
 
 ### Opção 3 — Fly.io
 
