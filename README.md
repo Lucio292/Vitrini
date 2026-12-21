@@ -142,11 +142,13 @@ Depois ajuste `PUBLIC_URL=https://vitrine.seudominio.com` e `MP_NOTIFICATION_URL
 ### Opção 2 — Render (Blueprint)
 
 1. Suba o projeto para um repositório no GitHub/GitLab (o `.gitignore` já exclui `node_modules`, banco local, uploads de usuários e `.env`).
-2. No painel do [Render](https://render.com), escolha **New → Blueprint** e selecione o repositório. O `render.yaml` cria o serviço web Docker com disco persistente `vitrine-data` montado em `/data`.
+2. No painel do [Render](https://render.com), escolha **New → Blueprint** e selecione o repositório (ou abra `https://render.com/deploy?repo=https://github.com/SEU-USUARIO/Vitrini`). O `render.yaml` incluído usa o **plano grátis** (demonstração), sem disco persistente.
 3. Preencha as duas variáveis solicitadas: `ADMIN_EMAIL` e `ADMIN_PASSWORD` (credenciais do administrador da plataforma). `JWT_SECRET` é gerado automaticamente, a URL pública é detectada pelo Render (`RENDER_EXTERNAL_URL`) e o Mercado Pago pode ser configurado depois em Environment (sem chaves, o app roda em simulação).
 4. Aguarde o deploy e acesse `/api/health` para confirmar `{"ok":true,...}`.
 
-> O disco persistente do Render exige plano pago (`starter` no blueprint). Sem disco, o SQLite é recriado a cada deploy — funciona para demonstração, mas não para produção.
+> **Plano grátis (demonstração):** o serviço dorme após ~15 minutos sem acesso (a primeira visita seguinte demora ~1 min para acordar) e, sem disco persistente, o banco SQLite e as fotos enviadas voltam ao estado inicial quando o serviço dorme ou é reimplantado. O catálogo do seed, os pontos de entrega, as formas de pagamento e o administrador são recriados automaticamente no boot.
+>
+> **Para produção com dados permanentes no Render:** troque `plan: free` por `plan: starter` no `render.yaml` e descomente o bloco `disk` (`vitrine-data`, `/data`, 1 GB). O disco persistente exige plano pago.
 
 ### Opção 3 — Fly.io
 
