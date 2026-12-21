@@ -25,14 +25,6 @@ services:
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
-      - key: MP_ACCESS_TOKEN
-        sync: false
-      - key: MP_PUBLIC_KEY
-        sync: false
-      - key: MP_WEBHOOK_SECRET
-        sync: false
-      - key: MP_NOTIFICATION_URL
-        sync: false
     disk:
       name: vitrine-data
       mountPath: /data

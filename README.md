@@ -143,7 +143,7 @@ Depois ajuste `PUBLIC_URL=https://vitrine.seudominio.com` e `MP_NOTIFICATION_URL
 
 1. Suba o projeto para um repositório no GitHub/GitLab (o `.gitignore` já exclui `node_modules`, banco local, uploads de usuários e `.env`).
 2. No painel do [Render](https://render.com), escolha **New → Blueprint** e selecione o repositório. O `render.yaml` cria o serviço web Docker com disco persistente `vitrine-data` montado em `/data`.
-3. Preencha as variáveis solicitadas: `ADMIN_EMAIL`, `ADMIN_PASSWORD` e, se for cobrar online, as do Mercado Pago. `JWT_SECRET` é gerado automaticamente e a URL pública é detectada pelo Render (`RENDER_EXTERNAL_URL`).
+3. Preencha as duas variáveis solicitadas: `ADMIN_EMAIL` e `ADMIN_PASSWORD` (credenciais do administrador da plataforma). `JWT_SECRET` é gerado automaticamente, a URL pública é detectada pelo Render (`RENDER_EXTERNAL_URL`) e o Mercado Pago pode ser configurado depois em Environment (sem chaves, o app roda em simulação).
 4. Aguarde o deploy e acesse `/api/health` para confirmar `{"ok":true,...}`.
 
 > O disco persistente do Render exige plano pago (`starter` no blueprint). Sem disco, o SQLite é recriado a cada deploy — funciona para demonstração, mas não para produção.
