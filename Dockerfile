@@ -1,9 +1,11 @@
 # syntax=docker/dockerfile:1
 
 # ---------- Build ----------
+# Atenção: NODE_ENV=production NÃO pode ser definido aqui, senão o "npm ci"
+# omite as devDependencies (vite, @vitejs/plugin-react) e o build do front falha.
 FROM node:20-bookworm-slim AS build
 WORKDIR /app
-ENV NODE_ENV=production
+ENV NODE_ENV=development
 
 # Ferramentas para compilar better-sqlite3 quando não houver binário pré-compilado.
 RUN apt-get update \
@@ -13,7 +15,7 @@ RUN apt-get update \
 COPY package.json package-lock.json ./
 COPY server/package.json server/package.json
 COPY web/package.json web/package.json
-RUN npm ci
+RUN npm ci --include=dev
 
 COPY server server
 COPY web web
