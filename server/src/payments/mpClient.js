@@ -26,17 +26,23 @@ export function paymentMode() {
   return process.env.MP_ACCESS_TOKEN?.trim() ? 'mercadopago' : 'simulation';
 }
 
+// URL pública do app. Em produção no Render, RENDER_EXTERNAL_URL é definido automaticamente.
+export function publicBaseUrl() {
+  const url = process.env.PUBLIC_URL?.trim() || process.env.RENDER_EXTERNAL_URL?.trim() || '';
+  return url.replace(/\/$/, '');
+}
+
 export function paymentConfig() {
   const token = process.env.MP_ACCESS_TOKEN?.trim();
   const publicKey = process.env.MP_PUBLIC_KEY?.trim() || '';
-  const publicUrl = process.env.PUBLIC_URL?.trim() || '';
+  const publicUrl = publicBaseUrl();
   return {
     mode: paymentMode(),
     configured: Boolean(token),
     publicKey,
     label: token ? 'Mercado Pago' : 'Simulação (configure o Mercado Pago para cobrar online)',
     checkoutUrl: token ? 'https://www.mercadopago.com.br' : '',
-    returnUrl: publicUrl ? `${publicUrl.replace(/\/$/, '')}/pedidos` : '',
+    returnUrl: publicUrl ? `${publicUrl}/pedidos` : '',
   };
 }
 

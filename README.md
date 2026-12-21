@@ -113,7 +113,7 @@ O ambiente de produção usa um único container que serve a API e o frontend co
 | `JWT_SECRET` | sim | Chave forte com 16+ caracteres (`openssl rand -hex 32`) |
 | `DATA_DIR` | recomendado | Pasta persistente para `vitrine.db` e uploads (use `/data` em containers) |
 | `PORT` | não | Porta HTTP (padrão `3001`; o provedor costuma definir) |
-| `PUBLIC_URL` | sim | URL pública HTTPS, ex.: `https://vitrine.seudominio.com` |
+| `PUBLIC_URL` | recomendado | URL pública HTTPS, ex.: `https://vitrine.seudominio.com` (no Render é detectada automaticamente via `RENDER_EXTERNAL_URL`; use ao hospedar em Docker/VPS ou com domínio próprio) |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` / `ADMIN_NAME` | recomendado | Administrador da plataforma criado no primeiro boot quando não há usuários |
 | `SEED_DEMO` | não | `false` em produção (padrão quando `NODE_ENV=production`); `true` só para catálogo de demonstração |
 | `CORS_ORIGIN` | não | Origens extras separadas por vírgula; vazio = apenas a mesma origem |
@@ -143,7 +143,7 @@ Depois ajuste `PUBLIC_URL=https://vitrine.seudominio.com` e `MP_NOTIFICATION_URL
 
 1. Suba o projeto para um repositório no GitHub/GitLab (o `.gitignore` já exclui `node_modules`, banco local, uploads de usuários e `.env`).
 2. No painel do [Render](https://render.com), escolha **New → Blueprint** e selecione o repositório. O `render.yaml` cria o serviço web Docker com disco persistente `vitrine-data` montado em `/data`.
-3. Preencha as variáveis solicitadas: `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `PUBLIC_URL` (ex.: `https://vitrine.onrender.com` ou seu domínio) e, se for cobrar online, as do Mercado Pago. `JWT_SECRET` é gerado automaticamente.
+3. Preencha as variáveis solicitadas: `ADMIN_EMAIL`, `ADMIN_PASSWORD` e, se for cobrar online, as do Mercado Pago. `JWT_SECRET` é gerado automaticamente e a URL pública é detectada pelo Render (`RENDER_EXTERNAL_URL`).
 4. Aguarde o deploy e acesse `/api/health` para confirmar `{"ok":true,...}`.
 
 > O disco persistente do Render exige plano pago (`starter` no blueprint). Sem disco, o SQLite é recriado a cada deploy — funciona para demonstração, mas não para produção.

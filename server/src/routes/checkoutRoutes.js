@@ -8,6 +8,7 @@ import {
   isOnlinePaymentMethod,
   paymentMode,
   PaymentProviderError,
+  publicBaseUrl,
   verifyWebhookSignature,
 } from '../payments/mpClient.js';
 
@@ -115,7 +116,7 @@ checkoutRoutes.post('/orders/:id/pay', auth(), async (req, res) => {
       order.total,
       order.payment_kind,
       idempotencyKey,
-      process.env.PUBLIC_URL ? `${process.env.PUBLIC_URL.replace(/\/$/, '')}/pedidos` : '',
+      publicBaseUrl() ? `${publicBaseUrl()}/pedidos` : '',
     );
     addEvent(order.id, 'Pagamento online em modo simulação. Use o painel da loja para confirmar.');
     return res.status(201).json(hydrate(order, db.prepare('SELECT * FROM online_payments WHERE id = ?').get(simulated.lastInsertRowid)));
