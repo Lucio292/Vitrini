@@ -1,0 +1,4 @@
+# Mantém finais de linha LF em scripts usados dentro do container Linux.
+* text=auto eol=lf
+*.sh text eol=lf
+Dockerfile text eol=lf

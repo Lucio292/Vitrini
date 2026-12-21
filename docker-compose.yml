@@ -1,0 +1,44 @@
+# Sobe o Vitrine em produção com Docker Compose:
+#   1. cp .env.example .env  (defina JWT_SECRET forte e, opcionalmente, ADMIN_EMAIL/ADMIN_PASSWORD)
+#   2. docker compose up -d --build
+#   3. Acesse http://localhost:3001
+#
+# Os dados (banco SQLite + uploads) ficam no volume persistente "vitrine_data".
+# Para publicar na internet, coloque um proxy reverso com HTTPS (Caddy, Nginx, Traefik)
+# na frente da porta 3001 e ajuste PUBLIC_URL / MP_NOTIFICATION_URL.
+services:
+  vitrine:
+    build: .
+    image: vitrine:latest
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3001}:3001"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATA_DIR: /data
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET no arquivo .env (ex.: openssl rand -hex 32)}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3001}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      MP_ACCESS_TOKEN: ${MP_ACCESS_TOKEN:-}
+      MP_PUBLIC_KEY: ${MP_PUBLIC_KEY:-}
+      MP_WEBHOOK_SECRET: ${MP_WEBHOOK_SECRET:-}
+      MP_NOTIFICATION_URL: ${MP_NOTIFICATION_URL:-}
+    volumes:
+      - vitrine_data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  vitrine_data:

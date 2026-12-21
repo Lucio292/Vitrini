@@ -1,0 +1,20 @@
+node_modules/
+web/dist/
+release/
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Banco e uploads de usuários (as fotos do seed são versionadas)
+server/data/vitrine.db
+server/data/vitrine.db-wal
+server/data/vitrine.db-shm
+server/data/uploads/*
+!server/data/uploads/seed/
+
+# Logs e sistema
+*.log
+.DS_Store
+Thumbs.db

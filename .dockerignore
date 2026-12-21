@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+web/dist
+server/data/vitrine.db
+server/data/vitrine.db-wal
+server/data/vitrine.db-shm
+server/data/uploads/*
+!server/data/uploads/seed
+.env
+.env.*
+!.env.example
+.git
+release
+*.log

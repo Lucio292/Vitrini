@@ -1,0 +1,22 @@
+{
+  "name": "vitrine",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Marketplace interno de shopping: peça, reserve e receba em qualquer ponto do mall.",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server",
+    "seed": "npm run seed -w server",
+    "db:reset": "npm run db:reset -w server",
+    "package": "node scripts/package.mjs",
+    "test": "node server/tests/smoke.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

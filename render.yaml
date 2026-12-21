@@ -1,0 +1,41 @@
+# Blueprint do Render (https://render.com/docs/blueprint-spec).
+# No painel do Render: New > Blueprint > selecione o repositório do Vitrine.
+# O disco persistente "vitrine-data" guarda o banco SQLite e as fotos enviadas.
+services:
+  - type: web
+    name: vitrine
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    plan: starter
+    region: oregon
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /data
+      - key: SEED_DEMO
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_NAME
+        value: Administrador
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
+      - key: MP_ACCESS_TOKEN
+        sync: false
+      - key: MP_PUBLIC_KEY
+        sync: false
+      - key: MP_WEBHOOK_SECRET
+        sync: false
+      - key: MP_NOTIFICATION_URL
+        sync: false
+    disk:
+      name: vitrine-data
+      mountPath: /data
+      sizeGB: 1
